@@ -1,0 +1,18 @@
+/* Opt-in layouts respond to their own container, not device identity. */
+.md-adaptive { container: md-layout / inline-size; min-inline-size: 0; }
+.md-adaptive > .md-adaptive-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--md-adaptive-gap,16px);
+}
+.md-adaptive-grid > * { min-inline-size:0; }
+@container md-layout (min-width: 540px) {
+  .md-adaptive > .md-adaptive-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@container md-layout (min-width: 960px) {
+  .md-adaptive > .md-adaptive-grid[data-columns="3"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .md-adaptive > .md-adaptive-grid[data-columns="4"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+.md-adaptive .md-scroll-region { max-inline-size:100%; overflow:auto; }
+.md-adaptive .md-safe-footer { padding-block-end:max(12px,env(safe-area-inset-bottom,0px)); }
+.md-adaptive .md-adaptive-media { display:block; max-inline-size:100%; block-size:auto; }
