@@ -1,0 +1,48 @@
+/* Opt-in device frames; no external assets or global selectors. */
+.md-device {
+  --md-device-width: 390px;
+  --md-device-ratio: 390 / 844;
+  --md-device-rim: 6px;
+  --md-device-radius: 28px;
+  --md-device-shell: #242628;
+  box-sizing: border-box;
+  inline-size: min(100%, var(--md-device-width));
+  aspect-ratio: var(--md-device-ratio);
+  padding: var(--md-device-rim);
+  border-radius: var(--md-device-radius);
+  background: var(--md-device-shell);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 15%);
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+.md-device[data-device="desktop"] {
+  --md-device-width: 1440px;
+  --md-device-ratio: 16 / 10;
+  --md-device-radius: 14px;
+}
+.md-device[data-device="tablet"] {
+  --md-device-width: 820px;
+  --md-device-ratio: 820 / 1180;
+}
+.md-device[data-device="fold"] {
+  --md-device-width: 720px;
+  --md-device-ratio: 720 / 840;
+}
+.md-device > .md-device-screen {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  overflow: auto;
+  border-radius: max(0px, calc(var(--md-device-radius) - var(--md-device-rim)));
+  background: var(--md-screen-background, Canvas);
+}
+.md-device-screen > :is(img,video,iframe) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  object-fit: contain;
+}
+.md-device-screen:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (forced-colors: active) { .md-device { border: 1px solid CanvasText; } }
