@@ -1,0 +1,53 @@
+{
+  "version": "0.2.0",
+  "releaseStatus": "candidate",
+  "activation": "opt-in",
+  "defaults": {
+    "preserveBrand": true,
+    "allowDependencyInstall": false,
+    "allowDeploy": false,
+    "maxExternalSkills": 2,
+    "requireBaseline": true,
+    "requireRegressionTests": true
+  },
+  "profiles": {
+    "atelvian": {
+      "skills": [
+        "frontend-design",
+        "markarian-brand-guardian",
+        "markarian-responsive",
+        "markarian-visual-qa"
+      ],
+      "motion": [
+        "animate",
+        "choreograph"
+      ]
+    },
+    "veto": {
+      "skills": [
+        "frontend-design",
+        "markarian-brand-guardian",
+        "markarian-performance",
+        "markarian-visual-qa"
+      ],
+      "motion": [
+        "review-animations"
+      ]
+    },
+    "sofia": {
+      "skills": [
+        "frontend-design",
+        "markarian-brand-guardian",
+        "markarian-responsive"
+      ],
+      "motion": [
+        "animate"
+      ]
+    }
+  },
+  "blocked": [
+    "taste-skill",
+    "ui-ux-pro-max"
+  ],
+  "entrypoint": "CODEX-START.md"
+}
