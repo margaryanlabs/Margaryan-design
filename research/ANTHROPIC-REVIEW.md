@@ -1,0 +1,3 @@
+# Anthropic frontend-design
+Source: https://github.com/anthropics/skills/tree/main/skills/frontend-design
+Vendored unmodified SKILL.md (source blob a5333457c414d20d625f307df945842c0952ecc3) and LICENSE.txt (source blob f433b1a53f5b830a205fd2df78e2b34974656c7b). Apache-2.0. Source commit not resolved; blob identifiers record exact content. The reviewed skill text has no executable hooks or required scripts. No other upstream files copied. Use in a bounded pilot; existing brand and user brief take precedence. Codex discovery and practical quality not yet tested. Check upstream NOTICE and any additional attribution obligations before wider redistribution.
