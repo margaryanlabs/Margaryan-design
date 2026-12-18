@@ -1,0 +1,2 @@
+# Staged only — not installed
+Original upstream documentation and MIT license copied from https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max . The Python search engine and datasets are not included or executed. Do not activate as a complete skill. Review and pin full upstream tree, including scripts and data, before activation. Static references may be consulted selectively; do not overwrite product tokens. No product changes.
