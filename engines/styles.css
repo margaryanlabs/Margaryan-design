@@ -1,0 +1,9 @@
+@import "./showcase/device.css";
+@import "./editorial/composition.css";
+@import "./adaptive/layout.css";
+[data-md-parallax] > .md-parallax-layer {
+  transform:translate3d(var(--md-x,0px),var(--md-y,0px),0);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-md-parallax] > .md-parallax-layer { transform:none; }
+}
