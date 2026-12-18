@@ -1,0 +1,1 @@
+const demo=document.getElementById('demo');const buttons=['classic','cinematic'].map(id=>document.getElementById(id));for(const button of buttons){button.addEventListener('click',()=>{demo.className=button.id;for(const item of buttons)item.setAttribute('aria-pressed',String(item===button));});}
