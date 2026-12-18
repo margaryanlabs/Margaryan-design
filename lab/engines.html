@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markarian Engine Lab</title>
+<link rel="stylesheet" href="../engines/styles.css">
+<style>
+body{margin:0;background:#f1f0e9;color:#18342b;font:16px system-ui}header{padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}button{font:inherit;padding:10px 16px}main{max-width:1200px;margin:auto}.hero{position:relative;overflow:hidden;min-height:55vh;display:grid;place-items:center;background:#234438;color:white}.md-parallax-layer{position:absolute;inset:-30px;background:radial-gradient(ellipse at 70% 30%,#7a9980,transparent 65%);pointer-events:none}.hero article{position:relative;padding:24px}.tile{padding:20px;background:#fff;border-radius:8px}.md-device-screen{display:grid;place-items:center;color:#18342b} [data-md-active=true]{outline:2px solid #567761;outline-offset:-2px}
+</style>
+<header><strong>MARKARIAN / ENGINE LAB</strong><button id="toggle" aria-pressed="false">Enable effects</button><output id="status" aria-live="polite">Static baseline</output></header>
+<main class="md-editorial" id="demo">
+<section class="hero" data-md-scene data-md-parallax><div class="md-parallax-layer" aria-hidden="true"></div><article><h1 class="md-display">The art of arrival.</h1><p>Fictional hotel demonstration.</p></article></section>
+<section class="md-section md-split" data-md-scene><article data-md-reveal><h2 class="md-heading">Discover the experience.</h2><p class="md-prose">The same content remains accessible with effects disabled.</p></article><div class="md-device" data-device="fold"><div class="md-device-screen"><p>Guest interface fixture</p></div></div></section>
+<section class="md-section md-adaptive" data-md-scene><h2>Adaptive layout</h2><div class="md-adaptive-grid" data-columns="3"><article class="tile">Arrival</article><article class="tile">Stay</article><article class="tile">Departure</article></div><button id="task">Test UI state</button><output id="taskstate" aria-live="polite">idle</output></section>
+</main>
+<script type="module">
+import {mountDesign} from "../engines/runtime.mjs";
+import {createTaskState} from "../engines/living-ui/task-state.js";
+const root=document.querySelector("#demo"),button=document.querySelector("#toggle"),status=document.querySelector("#status");
+let cleanup=null;
+button.onclick=()=>{if(cleanup){cleanup();cleanup=null;}else{cleanup=mountDesign(root,{motion:true,cinema:true,immersion:true});}button.setAttribute("aria-pressed",String(!!cleanup));button.textContent=cleanup?"Disable effects":"Enable effects";status.textContent=cleanup?"Effects enabled":"Static baseline";};
+const task=createTaskState(s=>document.querySelector("#taskstate").textContent=s.status);
+document.querySelector("#task").onclick=()=>task.run(async()=>["fixture"]);
+</script></html>
